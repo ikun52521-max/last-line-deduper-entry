@@ -17,11 +17,13 @@ if (argIn) {
   inPath = argIn;
   outPath = argOut ?? argIn.replace(/\.in$/, ".out");
 } else {
-  const names = readdirSync("/input").filter((n) => n.endsWith(".in"));
-  const name = names[0] ?? readdirSync("/input")[0];
-  inPath = "/input/" + name;
-  outPath = "/output/" + name.replace(/\.in$/, ".out");
-  mkdirSync("/output", { recursive: true });
+  const inDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  const names = readdirSync(inDir).filter((n) => n.endsWith(".in"));
+  const name = names[0] ?? readdirSync(inDir)[0];
+  inPath = inDir + "/" + name;
+  outPath = outDir + "/" + name.replace(/\.in$/, ".out");
+  mkdirSync(outDir, { recursive: true });
 }
 
 const text = readFileSync(inPath, "latin1");
